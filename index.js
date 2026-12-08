@@ -316,7 +316,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         if (interaction.customId === 'modal_send_dm') {
           const user = ownerId ? await client.users.fetch(ownerId).catch(() => null) : null;
           if (user) { await user.send('✉️ **رسالة من الإدارة:**\n' + val).catch(() => {}); return await interaction.reply({ content: '✅ تم الإرسال.', ephemeral: true }); }
-          return await interaction.reply({ content: '⚠️ تعذر الإرسال.', ephemeral: true });
+          return awai interaction.reply({ content: '⚠️ تعذر الإرسال.', ephemeral: true });
         }
       }
     }
