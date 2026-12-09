@@ -1,12 +1,12 @@
 const { Client, GatewayIntentBits, EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle, ChannelType, PermissionFlagsBits, ModalBuilder, TextInputBuilder, TextInputStyle, AttachmentBuilder, Events } = require('discord.js');
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent, GatewayIntentBits.DirectMessages, GatewayIntentBits.GuildMembers] });
-const STORE_NAME = 'RB7 STORE';
+const STORE_NAME = 'B7 STORE';
 const ticketData = new Map();
 
 // إعدادات الخط التلقائي ورتبة السبورت
 const AUTO_LINE_CHANNELS = ['1549803481521721354', '1443655033609781431'];
-const SUPPORT_ROLE_ID = '<@&1579889205289426964>';
+const SUPPORT_ROLE_ID = '1579889205289426964';
 
 client.once(Events.ClientReady, () => console.log('✅ البوت يعمل أونلاين: ' + client.user.tag));
 
@@ -141,7 +141,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         return await interaction.reply({ content: ownerId ? '<@' + ownerId + '>' : '', embeds: [claimNotice] });
       }
 
-      // 2. طلب تحويل الاستلام (نفس الصورة بالضبط)
+      // 2. طلب تحويل الاستلام
       if (interaction.customId === 'btn_request_transfer') {
         const info = ticketData.get(interaction.channel.id);
         if (!info || !info.staffId) {
@@ -324,3 +324,5 @@ client.on(Events.InteractionCreate, async (interaction) => {
 });
 
 client.login(process.env.TOKEN || process.env.DISCORD_TOKEN || process.env.BOT_TOKEN);
+
+        
