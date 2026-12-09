@@ -5,10 +5,14 @@ const STORE_NAME = 'B7 STORE';
 const ticketData = new Map();
 
 // إعدادات الخط التلقائي ورتبة السبورت
-const AUTO_LINE_CHANNELS = ['1549803481521721354', '1443655033609781431'];
-const SUPPORT_ROLE_ID = '1579889205289426964';
+const AUTO_LINE_CHANNELS = ['1549803481521721354', 
+const AUTO_ROLE_ID = '1476085821168816334';
 
 client.once(Events.ClientReady, () => console.log('✅ البوت يعمل أونلاين: ' + client.user.tag));
+client.on(Events.GuildMemberAdd, async (member) => {
+  if (member.user.bot) return;
+  await member.roles.add(AUTO_ROLE_ID).catch(() => {});
+});
 
 client.on(Events.MessageCreate, async (message) => {
   if (message.author.bot || !message.guild) return;
