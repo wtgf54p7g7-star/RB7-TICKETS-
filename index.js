@@ -1,14 +1,17 @@
-const { Client, GatewayIntentBits, EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle, ChannelType, PermissionFlagsBits, ModalBuilder, TextInputBuilder, TextInputStyle, AttachmentBuilder, Events } = require('discord.js');
+ const { Client, GatewayIntentBits, EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle, ChannelType, PermissionFlagsBits, ModalBuilder, TextInputBuilder, TextInputStyle, AttachmentBuilder, Events } = require('discord.js');
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent, GatewayIntentBits.DirectMessages, GatewayIntentBits.GuildMembers] });
 const STORE_NAME = 'B7 STORE';
 const ticketData = new Map();
 
-// إعدادات الخط التلقائي ورتبة السبورت
-const AUTO_LINE_CHANNELS = ['1549803481521721354', 
+// إعدادات الخط التلقائي، رتبة السبورت، ورتبة الدخول
+const AUTO_LINE_CHANNELS = ['1549803481521721354', '1443655033609781431'];
+const SUPPORT_ROLE_ID = '1579889205289426964';
 const AUTO_ROLE_ID = '1476085821168816334';
 
 client.once(Events.ClientReady, () => console.log('✅ البوت يعمل أونلاين: ' + client.user.tag));
+
+// إعطاء رتبة تلقائية عند دخول عضو جديد للسيرفر
 client.on(Events.GuildMemberAdd, async (member) => {
   if (member.user.bot) return;
   await member.roles.add(AUTO_ROLE_ID).catch(() => {});
@@ -328,5 +331,3 @@ client.on(Events.InteractionCreate, async (interaction) => {
 });
 
 client.login(process.env.TOKEN || process.env.DISCORD_TOKEN || process.env.BOT_TOKEN);
-
-        
